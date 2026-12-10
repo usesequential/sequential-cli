@@ -7,7 +7,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [18, 20, 22, 24]
+        # 22.15.0: the floor package.json's engines claims, tested as such; 22 and 24: the newest of each supported line.
+        # 18 and 20 are past end of life (18 also failed a golden case: `localhost` resolved to ::1 with no IPv4 fallback).
+        node: ['22.15.0', 22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Node.js 22.15 or later (`engines`), as the Sequential backend. Node 18 and 20 are past end of life; on Node 18, an API URL
+  of `http://localhost:…` could fail with `fetch failed` against a server listening on 127.0.0.1 only. CI tests 22.15.0,
+  the newest 22 and 24.
+
 ## 0.1.3
 
 - The output says "case" where it said "finding", as the product does. `sequential releases record` and

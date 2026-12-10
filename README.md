@@ -3,7 +3,7 @@
 `sequential` calls Sequential from a shell, a CI job or a script. It uses the same tools as an agent connected to
 Sequential over MCP, with the same rules.
 
-Node.js 18 or later. No dependencies.
+Node.js 22.15 or later. No dependencies.
 
 ```sh
 npx @usesequential/cli tools
