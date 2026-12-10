@@ -1,13 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
-- Node.js 22.15 or later (`engines`), as the Sequential backend. Node 18 and 20 are past end of life; on Node 18, an API URL
-  of `http://localhost:…` could fail with `fetch failed` against a server listening on 127.0.0.1 only. CI tests 22.15.0,
-  the newest 22 and 24.
+The first release after 0.1.2: it carries 0.1.3's changes (committed in this repository on 2026-11-11, never published to npm)
+and a new Node.js floor.
 
-## 0.1.3
-
+- **Node.js 22.15 or later** (`engines`), as the Sequential backend. Node 18 and 20 are past end of life; on Node 18, an API
+  URL of `http://localhost:…` could fail with `fetch failed` against a server listening on 127.0.0.1 only. CI tests
+  22.15.0, the newest 22 and 24.
 - The output says "case" where it said "finding", as the product does. `sequential releases record` and
   `sequential-release` print `Recorded release <v> (2 cases: F-12, F-13)`, `(1 case: F-12)` or `(no cases named)`, and,
   when a GitHub read fails, `…; the release is recorded without changes or case ids from GitHub.` The help of
@@ -16,8 +16,8 @@
   `Sequential-Finding: F-12`, the ids (`F-12`), `--json` output, the messages Sequential sends and the exit codes.
 - `sequential-release` (`dist/release-bin.js`) matches release-cli 0.2.2, which differs from 0.2.1 only in these words.
   The 95 recorded cases, with the new words, are still this package's test (test/release-golden.test.ts). The
-  user-agent header is `sequential-cli/0.1.3`.
-- `src/contract.json`: `cli_version` 0.1.3.
+  user-agent header is `sequential-cli/0.2.0`.
+- `src/contract.json`: `cli_version` 0.2.0.
 
 ## 0.1.2
 
