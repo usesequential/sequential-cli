@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
 - `--github-changes` also reads a `Sequential-Finding: F-12` trailer at the start of a line in a pull request's body, as
   Sequential's GitHub connection does. A trailer that is only in the pull request's body, for example when a squash
