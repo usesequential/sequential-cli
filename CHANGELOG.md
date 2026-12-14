@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- `--github-changes` also reads a `Sequential-Finding: F-12` trailer at the start of a line in a pull request's body, as
+  Sequential's GitHub connection does. A trailer that is only in the pull request's body, for example when a squash
+  merge leaves it out of the commit, now names the case. "Fixes F-12" in pull request titles and bodies, and trailers in
+  commit messages, are read as before.
+- test/fixtures/case-refs-corpus.json is a copy of the server repository's corpus (each text with the ids the server reads);
+  the tests pin its md5, so the two readers cannot drift apart unseen.
+
 ## 0.2.0
 
 The first release after 0.1.2: it carries 0.1.3's changes (committed in this repository on 2026-11-11, never published to npm)

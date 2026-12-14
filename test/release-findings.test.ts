@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { findingIdsFromPrText, findingScope, idInScope, type FindingScope } from '../src/release/findings';
 import { findingIdsFromLog } from '../src/release/trailers';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 
 // Ported from @usesequential/release-cli's tests/cli/findings.test.ts and trailers.test.ts: which finding ids a release
 // names from "Fixes F-12" in pull request text and `Sequential-Finding:` commit trailers, and the project scope rule (mgmt
@@ -122,5 +125,29 @@ describe('findingIdsFromLog (commit trailers)', () => {
     test('a second call in the same process reads the same (no regex state kept between calls)', () => {
         assert.deepEqual(findingIdsFromLog('Sequential-Finding: F-5'), ['F-5']);
         assert.deepEqual(findingIdsFromLog('Sequential-Finding: F-5'), ['F-5']);
+    });
+});
+
+// Codex review §9 P2 (2026-12-14): the PR reader reads a `Sequential-Finding:` trailer in the PR body too, as the server's
+// GitHub link does. test/fixtures/case-refs-corpus.json is a byte-identical copy of the server repository's
+// tests/fixtures/case-refs-corpus.json: each text with the ids the server reads, in order. Both repositories pin its md5.
+const CORPUS_FILE = path.join(__dirname, '..', '..', 'test', 'fixtures', 'case-refs-corpus.json');
+describe('findingIdsFromPrText: the shared corpus (Codex review §9 P2)', () => {
+    const raw = fs.readFileSync(CORPUS_FILE);
+    const corpus = JSON.parse(raw.toString('utf8')) as { bare: Array<{ text: string; ids: string[] }>; qualified_web: Array<{ text: string; ids: string[] }> };
+    test('the copy is the server repository\'s file (md5)', () => {
+        assert.equal(createHash('md5').update(raw).digest('hex'), '8041bc84b9f8556b0d96b94db2d13f9c');
+    });
+    test('reads the ids the server reads, in order: bare text', () => {
+        for (const e of corpus.bare) assert.deepEqual({ text: e.text, ids: findingIdsFromPrText(e.text, scope()) }, e);
+    });
+    test('reads the ids the server reads, in order: qualified text for the key web', () => {
+        for (const e of corpus.qualified_web) assert.deepEqual({ text: e.text, ids: findingIdsFromPrText(e.text, scope({ projectKey: 'web' })) }, e);
+    });
+    test('a trailer in the PR body names the case; only at a line start; read as written (no f- folding)', () => {
+        assert.deepEqual(findingIdsFromPrText('Make the form faster\n\nSequential-Finding: F-12', scope()), ['F-12']);
+        assert.deepEqual(findingIdsFromPrText('Sequential-Finding: F-2\nFixes F-1', scope()), ['F-2', 'F-1']);
+        assert.deepEqual(findingIdsFromPrText('see also Sequential-Finding: F-1', scope()), []);
+        assert.deepEqual(findingIdsFromPrText('Sequential-Finding: f-12', scope()), []);
     });
 });

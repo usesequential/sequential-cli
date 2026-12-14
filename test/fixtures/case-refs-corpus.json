@@ -1,0 +1,275 @@
+{
+  "_comment": "The case-reference parity corpus (Codex review §9 P2, cdr 2026-12-14). `ids` is what the server's GitHub link (src/github/refs.ts parseCaseRefs) reads, in order: bare = the bare ids of qualified: false; qualified_web = the web# ids of qualified: true. The CLI's pull-request reader (cli/src/findings.cjs findingIdsFromPrText, and sequential-cli src/release/findings.ts) must read the same, in the same order. The CLI repository keeps a byte-identical copy at test/fixtures/case-refs-corpus.json; both repositories pin its md5.",
+  "bare": [
+    {
+      "text": "Fix F-1",
+      "ids": [
+        "F-1"
+      ]
+    },
+    {
+      "text": "fixes F-2",
+      "ids": [
+        "F-2"
+      ]
+    },
+    {
+      "text": "Fixed F-3",
+      "ids": [
+        "F-3"
+      ]
+    },
+    {
+      "text": "close F-4",
+      "ids": [
+        "F-4"
+      ]
+    },
+    {
+      "text": "Closes F-5",
+      "ids": [
+        "F-5"
+      ]
+    },
+    {
+      "text": "closed F-6",
+      "ids": [
+        "F-6"
+      ]
+    },
+    {
+      "text": "resolve F-7",
+      "ids": [
+        "F-7"
+      ]
+    },
+    {
+      "text": "RESOLVES F-8",
+      "ids": [
+        "F-8"
+      ]
+    },
+    {
+      "text": "resolved F-9",
+      "ids": [
+        "F-9"
+      ]
+    },
+    {
+      "text": "Fixes: F-10",
+      "ids": [
+        "F-10"
+      ]
+    },
+    {
+      "text": "closes F-3, F-4 and F-5",
+      "ids": [
+        "F-3",
+        "F-4",
+        "F-5"
+      ]
+    },
+    {
+      "text": "Resolved: F-9 and F-10",
+      "ids": [
+        "F-9",
+        "F-10"
+      ]
+    },
+    {
+      "text": "Fixes F-1 F-2,F-3",
+      "ids": [
+        "F-1",
+        "F-2",
+        "F-3"
+      ]
+    },
+    {
+      "text": "see also Sequential-Finding: F-1",
+      "ids": []
+    },
+    {
+      "text": "Sequential-Finding: F-12",
+      "ids": [
+        "F-12"
+      ]
+    },
+    {
+      "text": "sequential-finding: F-12, F-13 F-14",
+      "ids": [
+        "F-12",
+        "F-13",
+        "F-14"
+      ]
+    },
+    {
+      "text": "A title\n\nSome words.\n\nSequential-Finding: F-21\nSequential-Finding: F-22\n",
+      "ids": [
+        "F-21",
+        "F-22"
+      ]
+    },
+    {
+      "text": "Fixes F-012",
+      "ids": []
+    },
+    {
+      "text": "Fixes F-0",
+      "ids": []
+    },
+    {
+      "text": "Fixes F-012, F-3",
+      "ids": [
+        "F-3"
+      ]
+    },
+    {
+      "text": "Fixes F-3, F-1000000000, F-4",
+      "ids": [
+        "F-3",
+        "F-4"
+      ]
+    },
+    {
+      "text": "Sequential-Finding: f-12",
+      "ids": []
+    },
+    {
+      "text": "fIxEs f-12",
+      "ids": [
+        "F-12"
+      ]
+    },
+    {
+      "text": "prefixes F-1",
+      "ids": []
+    },
+    {
+      "text": "Fixes F-12abc",
+      "ids": [
+        "F-12"
+      ]
+    },
+    {
+      "text": "Fixes F-12.",
+      "ids": [
+        "F-12"
+      ]
+    },
+    {
+      "text": "Fixes #12",
+      "ids": []
+    },
+    {
+      "text": "This fixes F-7 and also closes F-8.",
+      "ids": [
+        "F-7",
+        "F-8"
+      ]
+    },
+    {
+      "text": "Fixes F-1\r\nSequential-Finding: F-2\r\n",
+      "ids": [
+        "F-1",
+        "F-2"
+      ]
+    },
+    {
+      "text": "Sequential-Finding:\nF-5",
+      "ids": []
+    },
+    {
+      "text": "Sequential-Finding: F-1 and F-2",
+      "ids": [
+        "F-1",
+        "F-2"
+      ]
+    },
+    {
+      "text": "Fixes F-1 and\nF-2",
+      "ids": [
+        "F-1",
+        "F-2"
+      ]
+    },
+    {
+      "text": "un-fixes F-3",
+      "ids": [
+        "F-3"
+      ]
+    },
+    {
+      "text": "Fixes  \t F-4",
+      "ids": [
+        "F-4"
+      ]
+    }
+  ],
+  "qualified_web": [
+    {
+      "text": "Fixes web#F-12, app#F-3 and web#F-4",
+      "ids": [
+        "F-12",
+        "F-4"
+      ]
+    },
+    {
+      "text": "fixes WEB#f-12",
+      "ids": [
+        "F-12"
+      ]
+    },
+    {
+      "text": "Sequential-Finding: web#F-12",
+      "ids": [
+        "F-12"
+      ]
+    },
+    {
+      "text": "see also Sequential-Finding: web#F-12",
+      "ids": []
+    },
+    {
+      "text": "Fixes web#F-012",
+      "ids": []
+    },
+    {
+      "text": "Fixes web/F-12",
+      "ids": []
+    },
+    {
+      "text": "Sequential-Finding: WEB#F-5, app#F-6, web#F-7",
+      "ids": [
+        "F-5",
+        "F-7"
+      ]
+    },
+    {
+      "text": "Fixes F-1, web#F-2",
+      "ids": [
+        "F-2"
+      ]
+    },
+    {
+      "text": "Fixes web#F-1000000000, web#F-3",
+      "ids": [
+        "F-3"
+      ]
+    },
+    {
+      "text": "Sequential-Finding: web#f-12",
+      "ids": []
+    },
+    {
+      "text": "Closes: web#F-8\nSequential-Finding: web#F-9",
+      "ids": [
+        "F-8",
+        "F-9"
+      ]
+    },
+    {
+      "text": "Fixes web#web#F-3",
+      "ids": []
+    }
+  ]
+}
